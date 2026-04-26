@@ -140,7 +140,7 @@ export default function ProfileScreen({ navigation }: any) {
           style={styles.tileOptionsBtn}
           activeOpacity={0.7}
           onPress={() =>
-            router.push({
+            router.navigate({
               pathname: "/(tabs)/edit-post",
               params: {
                 postId: post.id,

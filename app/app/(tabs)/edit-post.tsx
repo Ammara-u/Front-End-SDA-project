@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   TextInput,
@@ -29,15 +29,19 @@ export default function EditPostScreen() {
     currentImage: string;
   }>();
 
-  const [content, setContent] = useState(currentContent ?? "");
-  const [existingImage, setExistingImage] = useState<string | null>(
-    currentImage ?? null
-  );
+  const [content, setContent] = useState("");
+  const [existingImage, setExistingImage] = useState<string | null>(null);
   const [newImage, setNewImage] = useState<ImagePicker.ImagePickerAsset | null>(null);
   const [removeImage, setRemoveImage] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [deleting, setDeleting] = useState(false);
+const [saving, setSaving] = useState(false);
+const [deleting, setDeleting] = useState(false);
 
+useEffect(() => {
+  setContent(currentContent ?? "");
+  setExistingImage(currentImage ?? null);
+  setNewImage(null);
+  setRemoveImage(false);
+}, [postId]);
   const pickImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
